@@ -1,0 +1,236 @@
+@import "./variables";
+@import "./mixins";
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: red !important;
+}
+
+.sidebar {
+  width: 280px;
+  background: $white;
+  box-shadow: $shadow-md;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: $z-index-fixed;
+
+  &__logo {
+    padding: $spacing-3;
+    border-bottom: 1px solid $gray-200;
+
+    h2 {
+      margin: 0;
+      color: $primary-green;
+      font-size: 1.5rem;
+    }
+
+    span {
+      color: $primary-aune;
+    }
+
+    p {
+      color: $gray-600;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+  }
+
+  &__nav {
+    padding: $spacing-3;
+  }
+
+  &__menu {
+    &-item {
+      margin-bottom: $spacing-3;
+
+      a,
+      button {
+        display: flex;
+        align-items: center;
+        padding: $spacing-3;
+        border-radius: $border-radius-md;
+        color: $gray-600;
+        transition: all $transition-fast;
+        width: 100%;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: 1rem;
+
+        i,
+        svg,
+        .icon {
+          margin-right: $spacing-3;
+          width: 20px;
+          font-size: 1.2rem;
+        }
+
+        &:hover {
+          background-color: $gray-100;
+          color: $primary-green;
+        }
+
+        &.active {
+          background-color: $primary-green;
+          color: $white;
+        }
+      }
+    }
+  }
+
+  &__footer {
+    padding: $spacing-4;
+    border-top: 1px solid $gray-200;
+    margin-top: auto;
+  }
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  min-height: 100vh;
+  width: calc(100% - 280px);
+  background-color: $gray-50;
+  transition: all $transition-normal;
+
+  @media (min-width: 1800px) {
+    .content-wrapper {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.header {
+  @include flex-between;
+  padding: $spacing-4 $spacing-6;
+  background: $white;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-3;
+    flex-direction: column;
+    gap: $spacing-3;
+  }
+
+  &__search {
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+
+    @media (max-width: $breakpoint-md) {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    input {
+      @include input-base;
+      padding-left: 40px;
+      width: 100%;
+    }
+
+    i,
+    svg,
+    .search-icon {
+      position: absolute;
+      left: $spacing-3;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $gray-500;
+    }
+  }
+
+  &__right {
+    @include flex-center;
+    gap: $spacing-4;
+
+    @media (max-width: $breakpoint-md) {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+
+  &__user {
+    @include flex-center;
+    gap: $spacing-3;
+
+    &-info {
+      text-align: right;
+
+      @media (max-width: $breakpoint-sm) {
+        display: none;
+      }
+
+      .name {
+        font-weight: 600;
+        color: $gray-800;
+      }
+
+      .role {
+        font-size: 0.875rem;
+        color: $gray-600;
+      }
+    }
+
+    &-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: $border-radius-circle;
+      background: linear-gradient(135deg, $primary-green, $primary-aune);
+      color: $white;
+      @include flex-center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+}
+
+.content-wrapper {
+  padding: $spacing-6;
+  width: 100%;
+  margin: 0 auto;
+
+  @media (min-width: 2000px) {
+    max-width: 1800px;
+  }
+
+  @media (max-width: $breakpoint-lg) {
+    padding: $spacing-4;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-3;
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-6;
+    flex-wrap: wrap;
+    gap: $spacing-3;
+
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+
+      @media (max-width: $breakpoint-md) {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}

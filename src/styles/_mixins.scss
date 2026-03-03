@@ -1,0 +1,127 @@
+@import "./variables";
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-3;
+}
+
+@mixin card {
+  background: $white;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  padding: $spacing-4;
+}
+
+@mixin button-base {
+  padding: $spacing-2 $spacing-4;
+  border-radius: $border-radius-md;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    background-color $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-variant($bg-color, $hover-color) {
+  background-color: $bg-color;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background-color: $hover-color;
+  }
+}
+
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-2 $spacing-3;
+  border: 1px solid $gray-300;
+  border-radius: $border-radius-md;
+  font-size: 1rem;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-green;
+    box-shadow: 0 0 0 3px rgba($primary-green, 0.1);
+  }
+
+  &.error {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger, 0.1);
+    }
+  }
+}
+
+@mixin table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: $spacing-3;
+    background-color: $gray-50;
+    color: $gray-700;
+    font-weight: 600;
+    border-bottom: 2px solid $gray-200;
+  }
+
+  td {
+    padding: $spacing-3;
+    border-bottom: 1px solid $gray-200;
+  }
+
+  tr:hover {
+    background-color: $gray-50;
+  }
+}
+
+@mixin badge {
+  display: inline-block;
+  padding: $spacing-1 $spacing-2;
+  border-radius: $border-radius-sm;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@mixin badge-variant($color) {
+  background-color: rgba($color, 0.1);
+  color: $color;
+}
